@@ -212,7 +212,7 @@ function createPipe() {
 
 function createInvincibleItem() {
 
-    // すでにアイテムがある場合は作らない
+    // すでにアイテムがあるなら作らない
     if (invincibleItem !== null) {
         return;
     }
@@ -223,9 +223,7 @@ function createInvincibleItem() {
 
         y: 150 + Math.random() * 300,
 
-        size: 25,
-
-        speed: pipeSpeed
+        size: 25
     };
 }
 
@@ -234,6 +232,13 @@ function createInvincibleItem() {
 // ========================================
 
 function updateGame() {
+
+    // 現在の土管速度
+    // スコアに応じて速度アップ
+    const pipeSpeed = Math.min(
+        maxPipeSpeed,
+        basePipeSpeed + score * 0.08
+    );
 
     // --------------------
     // 重力
@@ -277,13 +282,6 @@ function updateGame() {
     ) {
 
         const pipe = pipes[i];
-
-
-    // スコアに応じて速度アップ
-    const pipeSpeed = Math.min(
-        maxPipeSpeed,
-        basePipeSpeed + score * 0.08
-    );
 
         // 土管を左に動かす
         pipe.x -= pipeSpeed;
@@ -358,21 +356,33 @@ function updateGame() {
 
     if (invincibleItem !== null) {
 
-        // 左へ移動
+        // 土管と同じ速度で左に移動
         invincibleItem.x -= pipeSpeed;
 
 
+        // ====================================
         // プレイヤーとの当たり判定
+        // ====================================
+
+        const playerCenterX =
+            player.x + player.width / 2;
+
+        const playerCenterY =
+            player.y + player.height / 2;
+
+
         const dx =
-            player.x + player.width / 2 -
-            invincibleItem.x;
+            playerCenterX - invincibleItem.x;
 
         const dy =
-            player.y + player.height / 2 -
-            invincibleItem.y;
+            playerCenterY - invincibleItem.y;
+
 
         const distance =
-            Math.sqrt(dx * dx + dy * dy);
+            Math.sqrt(
+                dx * dx +
+                dy * dy
+            );
 
 
         if (
@@ -381,16 +391,21 @@ function updateGame() {
             invincibleItem.size / 2
         ) {
 
-            // アイテム取得
+            // 無敵開始
             invincible = true;
 
-            invincibleTimer = invincibleDuration;
+            invincibleTimer =
+                invincibleDuration;
 
+            // アイテムを消す
             invincibleItem = null;
         }
 
 
+        // ====================================
         // 画面外
+        // ====================================
+
         if (
             invincibleItem !== null &&
             invincibleItem.x +

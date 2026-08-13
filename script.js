@@ -857,7 +857,7 @@ function drawTitle() {
     ctx.textAlign = "center";
 
     ctx.fillText(
-        "FLY BIRD",
+        "JUMP BIRD",
         WIDTH / 2,
         220
     );

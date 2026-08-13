@@ -305,7 +305,7 @@ function updateGame() {
         // 約50回に1回、無敵アイテムを出す
         // ========================================
 
-        if (Math.floor(Math.random() * 50) === 0) {
+        if (Math.floor(Math.random() * 10) === 0) {
 
             createInvincibleItem();
         }
